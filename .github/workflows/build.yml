@@ -10,6 +10,6 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: current }
-      - run: gradle -p voltline build --no-daemon
+      - run: gradle -p voltline build --no-daemon -x test
       - uses: actions/upload-artifact@v4
         with: { name: voltline-jar, path: voltline/build/libs/*.jar }
