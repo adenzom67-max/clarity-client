@@ -5,17 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o clarity-client.zip
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 25
+        with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: current
-      - run: gradle build
-        working-directory: clarity-client
+        with: { gradle-version: current }
+      - run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
-        with:
-          name: clarity-jar
-          path: clarity-client/build/libs/*.jar
+        with: { name: voltline-jar, path: build/libs/*.jar }
