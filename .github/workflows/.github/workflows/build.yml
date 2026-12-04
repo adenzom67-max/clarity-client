@@ -17,5 +17,5 @@ jobs:
         working-directory: clarity-client
       - uses: actions/upload-artifact@v4
         with:
-          name: clarity-jar
+          name: sinner-jar
           path: clarity-client/build/libs/*.jar
